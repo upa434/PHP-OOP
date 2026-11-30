@@ -36,17 +36,10 @@ trait CanRun
 {
     public abstract function Run(): void;
 }
-class Person
+
+class ParentPerson
 {
-    use SayGoodBye, SayHello, Hasname, CanRun;
-
-    public function Run(): void
-    {
-        echo "Person $this->name is running" . PHP_EOL;
-    }
-
-    
-    public function goodBye(?string $name): void
+     public function goodBye(?string $name): void
     {
         echo "good bye in person" . PHP_EOL;
     }
@@ -56,4 +49,20 @@ class Person
     {
      echo "Hello in person" . PHP_EOL;   
     }
+}
+
+class Person extends ParentPerson
+{
+    use SayGoodBye, SayHello, Hasname, CanRun {
+       //bisa di override 
+        //Hello as private;
+        //goodBye as private;
+    }
+
+    public function Run(): void
+    {
+        echo "Person $this->name is running" . PHP_EOL;
+    }
+
+    
 }
