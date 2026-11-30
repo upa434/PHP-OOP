@@ -37,6 +37,15 @@ trait CanRun
     public abstract function Run(): void;
 }
 
+trait All
+{
+      use SayGoodBye, SayHello, Hasname, CanRun {
+       //bisa di override 
+        //Hello as private;
+        //goodBye as private;
+    }
+}
+
 class ParentPerson
 {
      public function goodBye(?string $name): void
@@ -53,11 +62,8 @@ class ParentPerson
 
 class Person extends ParentPerson
 {
-    use SayGoodBye, SayHello, Hasname, CanRun {
-       //bisa di override 
-        //Hello as private;
-        //goodBye as private;
-    }
+    use All;
+  
 
     public function Run(): void
     {
